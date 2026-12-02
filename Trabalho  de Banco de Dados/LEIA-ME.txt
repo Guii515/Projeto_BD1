@@ -1,0 +1,52 @@
+PROJETO FINAL - BANCO DE DADOS I
+Tema: Locadora de Equipamentos para Construcao Civil e Manutencao
+Curso: Bacharelado em Engenharia de Computacao - IFSP Campus Birigui
+Professor: Murilo Varges da Silva
+
+1. AMBIENTE UTILIZADO
+- SGBD: PostgreSQL 18.6
+- Ferramenta cliente: psql (linha de comando) / pgAdmin 4
+
+2. CRIACAO E CONEXAO AO BANCO DE DADOS
+No psql ou no pgAdmin 4, crie uma base limpa e conecte-se a ela antes de rodar os scripts:
+
+    CREATE DATABASE locadora_equipamentos;
+    \c locadora_equipamentos
+
+3. ESTRUTURA DOS ARQUIVOS
+- relatorio.pdf              : Relatorio completo do projeto (requisitos, DER, modelo fisico, dicionario de dados e evidencias).
+- diagramas/                 : DER conceitual e modelo fisico em PNG, PDF e SVG (arquivo-fonte editavel).
+- 01_estrutura.sql           : Criacao das tabelas, chaves primarias, chaves estrangeiras e restricoes iniciais.
+- 02_alteracoes.sql          : Alteracoes estruturais (ALTER TABLE) executadas uma unica vez apos a criacao inicial.
+- 03_dados.sql               : Carga inicial de dados ficticios (estado de referencia para as consultas DQL).
+- 04_consultas.sql           : 12 consultas SELECT comentadas (Q01 a Q12).
+- 05_manipulacao.sql         : Operacoes UPDATE e DELETE com consultas de conferencia antes e depois.
+- 06_testes_integridade.sql  : Testes intencionalmente invalidos para execucao individual.
+- 99_limpeza.sql             : Script opcional e destrutivo (DROP TABLE) restrito ao ambiente de testes.
+
+4. ORDEM DE EXECUCAO PADRAO
+A partir do diretorio do projeto, execute na ordem abaixo:
+
+    psql -U postgres -d locadora_equipamentos -f 01_estrutura.sql
+    psql -U postgres -d locadora_equipamentos -f 02_alteracoes.sql
+    psql -U postgres -d locadora_equipamentos -f 03_dados.sql
+    psql -U postgres -d locadora_equipamentos -f 04_consultas.sql
+    psql -U postgres -d locadora_equipamentos -f 05_manipulacao.sql
+
+5. ESTADO DE REFERENCIA DAS CONSULTAS
+Todas as consultas de 04_consultas.sql foram elaboradas para execucao sobre o estado de referencia,
+logo apos a carga inicial (01_estrutura.sql -> 02_alteracoes.sql -> 03_dados.sql) e ANTES de rodar
+05_manipulacao.sql, pois os comandos UPDATE e DELETE alteram valores, status e removem registros.
+
+6. EXECUCAO DOS TESTES DE INTEGRIDADE
+O arquivo 06_testes_integridade.sql contem comandos intencionalmente invalidos. Execute cada bloco
+individualmente no psql ou no Query Tool do pgAdmin 4 para observar as mensagens de rejeicao do PostgreSQL.
+Esses comandos nao alteram o estado valido da base por serem rejeitados pelo SGBD.
+
+7. COMO REINICIAR O PROJETO (AMBIENTE DE TESTES)
+Para apagar todas as tabelas e reconstruir o banco no estado de referencia:
+
+    psql -U postgres -d locadora_equipamentos -f 99_limpeza.sql
+    psql -U postgres -d locadora_equipamentos -f 01_estrutura.sql
+    psql -U postgres -d locadora_equipamentos -f 02_alteracoes.sql
+    psql -U postgres -d locadora_equipamentos -f 03_dados.sql

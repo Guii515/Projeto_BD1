@@ -1,0 +1,244 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 740" width="1120" height="740">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: bold; fill: #000000; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #333333; }
+      .entity-box { fill: #ffffff; stroke: #000000; stroke-width: 2; }
+      .entity-text { font-family: Arial, Helvetica, sans-serif; font-size: 14px; font-weight: bold; fill: #000000; text-anchor: middle; dominant-baseline: central; }
+      .rel-diamond { fill: #f5f5f5; stroke: #000000; stroke-width: 1.8; }
+      .rel-text { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #000000; text-anchor: middle; dominant-baseline: central; }
+      .attr-oval { fill: #ffffff; stroke: #333333; stroke-width: 1.2; }
+      .attr-text { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #111111; text-anchor: middle; dominant-baseline: central; }
+      .attr-pk { font-family: Arial, Helvetica, sans-serif; font-size: 11px; font-weight: bold; text-decoration: underline; fill: #000000; text-anchor: middle; dominant-baseline: central; }
+      .line { stroke: #000000; stroke-width: 1.5; fill: none; }
+      .attr-line { stroke: #555555; stroke-width: 1.1; fill: none; }
+      .card { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #000000; }
+      .legend-box { fill: #fafafa; stroke: #444444; stroke-width: 1; }
+      .legend-title { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #000000; }
+      .legend-text { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #222222; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="740"/>
+
+  <!-- Titulo -->
+  <text class="title" x="30" y="34">Diagrama Entidade-Relacionamento (DER Conceitual)</text>
+  <text class="subtitle" x="30" y="54">Sistema de Locadora de Equipamentos — Notacao Peter Chen (cardinalidades minima e maxima)</text>
+  <line x1="30" y1="64" x2="1090" y2="64" stroke="#000000" stroke-width="1"/>
+
+  <!-- =========================================================
+       LINHAS DE RELACIONAMENTO
+       ========================================================= -->
+  <!-- CATEGORIA - PERTENCE - EQUIPAMENTO -->
+  <line class="line" x1="250" y1="210" x2="415" y2="210"/>
+  <line class="line" x1="545" y1="210" x2="710" y2="210"/>
+
+  <!-- CLIENTE - REALIZA - LOCACAO -->
+  <line class="line" x1="250" y1="510" x2="415" y2="510"/>
+  <line class="line" x1="545" y1="510" x2="710" y2="510"/>
+
+  <!-- EQUIPAMENTO - CONTEM - LOCACAO -->
+  <line class="line" x1="785" y1="238" x2="785" y2="322"/>
+  <line class="line" x1="785" y1="398" x2="785" y2="482"/>
+
+  <!-- =========================================================
+       ATRIBUTOS DE CATEGORIA (centro entidade: 175, 210)
+       ========================================================= -->
+  <line class="attr-line" x1="175" y1="182" x2="95" y2="115"/>
+  <line class="attr-line" x1="175" y1="182" x2="215" y2="110"/>
+  <line class="attr-line" x1="175" y1="238" x2="175" y2="292"/>
+
+  <ellipse class="attr-oval" cx="95" cy="110" rx="56" ry="16"/>
+  <text class="attr-pk" x="95" y="110">id_categoria</text>
+
+  <ellipse class="attr-oval" cx="215" cy="108" rx="46" ry="16"/>
+  <text class="attr-text" x="215" y="108">nome</text>
+
+  <ellipse class="attr-oval" cx="175" cy="298" rx="54" ry="16"/>
+  <text class="attr-text" x="175" y="298">descricao</text>
+
+  <!-- =========================================================
+       ATRIBUTOS DE EQUIPAMENTO (centro entidade: 785, 210)
+       ========================================================= -->
+  <line class="attr-line" x1="740" y1="182" x2="625" y2="112"/>
+  <line class="attr-line" x1="775" y1="182" x2="755" y2="108"/>
+  <line class="attr-line" x1="815" y1="182" x2="885" y2="108"/>
+  <line class="attr-line" x1="860" y1="196" x2="985" y2="142"/>
+  <line class="attr-line" x1="860" y1="208" x2="1005" y2="188"/>
+  <line class="attr-line" x1="860" y1="218" x2="1005" y2="232"/>
+  <line class="attr-line" x1="860" y1="230" x2="990" y2="275"/>
+  <line class="attr-line" x1="835" y1="238" x2="915" y2="310"/>
+
+  <ellipse class="attr-oval" cx="625" cy="108" rx="64" ry="16"/>
+  <text class="attr-pk" x="625" y="108">id_equipamento</text>
+
+  <ellipse class="attr-oval" cx="755" cy="106" rx="66" ry="16"/>
+  <text class="attr-text" x="755" y="106">codigo_patrimonio</text>
+
+  <ellipse class="attr-oval" cx="885" cy="106" rx="46" ry="16"/>
+  <text class="attr-text" x="885" y="106">nome</text>
+
+  <ellipse class="attr-oval" cx="1010" cy="140" rx="48" ry="16"/>
+  <text class="attr-text" x="1010" y="140">marca</text>
+
+  <ellipse class="attr-oval" cx="1028" cy="188" rx="56" ry="16"/>
+  <text class="attr-text" x="1028" y="188">valor_diaria</text>
+
+  <ellipse class="attr-oval" cx="1028" cy="232" rx="56" ry="16"/>
+  <text class="attr-text" x="1028" y="232">valor_caucao</text>
+
+  <ellipse class="attr-oval" cx="1015" cy="276" rx="48" ry="16"/>
+  <text class="attr-text" x="1015" y="276">status</text>
+
+  <ellipse class="attr-oval" cx="935" cy="312" rx="60" ry="16"/>
+  <text class="attr-text" x="935" y="312">data_aquisicao</text>
+
+  <!-- =========================================================
+       ATRIBUTOS DO RELACIONAMENTO CONTEM (centro losango: 785, 360)
+       ========================================================= -->
+  <line class="attr-line" x1="850" y1="360" x2="960" y2="352"/>
+  <line class="attr-line" x1="840" y1="370" x2="960" y2="392"/>
+  <line class="attr-line" x1="825" y1="380" x2="960" y2="432"/>
+  <line class="attr-line" x1="720" y1="360" x2="620" y2="360"/>
+
+  <ellipse class="attr-oval" cx="1018" cy="352" rx="78" ry="16"/>
+  <text class="attr-text" x="1018" y="352">valor_diaria_cobrado</text>
+
+  <ellipse class="attr-oval" cx="1018" cy="392" rx="82" ry="16"/>
+  <text class="attr-text" x="1018" y="392">data_devolucao_prevista</text>
+
+  <ellipse class="attr-oval" cx="1018" cy="432" rx="82" ry="16"/>
+  <text class="attr-text" x="1018" y="432">data_devolucao_efetiva</text>
+
+  <ellipse class="attr-oval" cx="565" cy="360" rx="66" ry="16"/>
+  <text class="attr-text" x="565" y="360">estado_devolucao</text>
+
+  <!-- =========================================================
+       ATRIBUTOS DE CLIENTE (centro entidade: 175, 510)
+       ========================================================= -->
+  <line class="attr-line" x1="125" y1="482" x2="72" y2="412"/>
+  <line class="attr-line" x1="165" y1="482" x2="178" y2="408"/>
+  <line class="attr-line" x1="215" y1="482" x2="288" y2="418"/>
+  <line class="attr-line" x1="100" y1="510" x2="68" y2="510"/>
+  <line class="attr-line" x1="125" y1="538" x2="82" y2="598"/>
+  <line class="attr-line" x1="170" y1="538" x2="188" y2="606"/>
+  <line class="attr-line" x1="215" y1="538" x2="292" y2="598"/>
+  <line class="attr-line" x1="245" y1="530" x2="360" y2="568"/>
+
+  <ellipse class="attr-oval" cx="72" cy="408" rx="50" ry="16"/>
+  <text class="attr-pk" x="72" y="408">id_cliente</text>
+
+  <ellipse class="attr-oval" cx="178" cy="404" rx="44" ry="16"/>
+  <text class="attr-text" x="178" y="404">nome</text>
+
+  <ellipse class="attr-oval" cx="292" cy="414" rx="54" ry="16"/>
+  <text class="attr-text" x="292" y="414">tipo_pessoa</text>
+
+  <ellipse class="attr-oval" cx="48" cy="510" rx="40" ry="15"/>
+  <text class="attr-text" x="48" y="510">documento</text>
+
+  <ellipse class="attr-oval" cx="82" cy="604" rx="48" ry="16"/>
+  <text class="attr-text" x="82" y="604">telefone</text>
+
+  <ellipse class="attr-oval" cx="188" cy="610" rx="44" ry="16"/>
+  <text class="attr-text" x="188" y="610">email</text>
+
+  <ellipse class="attr-oval" cx="292" cy="604" rx="44" ry="16"/>
+  <text class="attr-text" x="292" y="604">cidade</text>
+
+  <ellipse class="attr-oval" cx="388" cy="576" rx="58" ry="16"/>
+  <text class="attr-text" x="388" y="576">data_cadastro</text>
+
+  <!-- =========================================================
+       ATRIBUTOS DE LOCACAO (centro entidade: 785, 510)
+       ========================================================= -->
+  <line class="attr-line" x1="860" y1="502" x2="965" y2="490"/>
+  <line class="attr-line" x1="860" y1="520" x2="965" y2="536"/>
+  <line class="attr-line" x1="835" y1="538" x2="935" y2="594"/>
+  <line class="attr-line" x1="785" y1="538" x2="785" y2="606"/>
+  <line class="attr-line" x1="735" y1="538" x2="650" y2="598"/>
+
+  <ellipse class="attr-oval" cx="1010" cy="488" rx="52" ry="16"/>
+  <text class="attr-pk" x="1010" y="488">id_locacao</text>
+
+  <ellipse class="attr-oval" cx="1010" cy="538" rx="58" ry="16"/>
+  <text class="attr-text" x="1010" y="538">data_retirada</text>
+
+  <ellipse class="attr-oval" cx="955" cy="602" rx="48" ry="16"/>
+  <text class="attr-text" x="955" y="602">status</text>
+
+  <ellipse class="attr-oval" cx="785" cy="612" rx="68" ry="16"/>
+  <text class="attr-text" x="785" y="612">forma_pagamento</text>
+
+  <ellipse class="attr-oval" cx="632" cy="602" rx="54" ry="16"/>
+  <text class="attr-text" x="632" y="602">observacao</text>
+
+  <!-- =========================================================
+       ENTIDADES (RETANGULOS)
+       ========================================================= -->
+  <rect class="entity-box" x="100" y="182" width="150" height="56"/>
+  <text class="entity-text" x="175" y="210">CATEGORIA</text>
+
+  <rect class="entity-box" x="710" y="182" width="150" height="56"/>
+  <text class="entity-text" x="785" y="210">EQUIPAMENTO</text>
+
+  <rect class="entity-box" x="100" y="482" width="150" height="56"/>
+  <text class="entity-text" x="175" y="510">CLIENTE</text>
+
+  <rect class="entity-box" x="710" y="482" width="150" height="56"/>
+  <text class="entity-text" x="785" y="510">LOCACAO</text>
+
+  <!-- =========================================================
+       RELACIONAMENTOS (LOSANGOS)
+       ========================================================= -->
+  <!-- PERTENCE (480, 210) -->
+  <polygon class="rel-diamond" points="480,172 545,210 480,248 415,210"/>
+  <text class="rel-text" x="480" y="210">PERTENCE</text>
+
+  <!-- REALIZA (480, 510) -->
+  <polygon class="rel-diamond" points="480,472 545,510 480,548 415,510"/>
+  <text class="rel-text" x="480" y="510">REALIZA</text>
+
+  <!-- CONTEM (785, 360) -->
+  <polygon class="rel-diamond" points="785,322 850,360 785,398 720,360"/>
+  <text class="rel-text" x="785" y="360">CONTEM</text>
+
+  <!-- =========================================================
+       CARDINALIDADES (min, max)
+       ========================================================= -->
+  <!-- CATEGORIA (0,N) - PERTENCE - (1,1) EQUIPAMENTO -->
+  <text class="card" x="262" y="202">(0,N)</text>
+  <text class="card" x="668" y="202">(1,1)</text>
+
+  <!-- CLIENTE (0,N) - REALIZA - (1,1) LOCACAO -->
+  <text class="card" x="262" y="502">(0,N)</text>
+  <text class="card" x="668" y="502">(1,1)</text>
+
+  <!-- EQUIPAMENTO (0,N) - CONTEM - (1,N) LOCACAO -->
+  <text class="card" x="794" y="266">(0,N)</text>
+  <text class="card" x="794" y="468">(1,N)</text>
+
+  <!-- =========================================================
+       LEGENDA
+       ========================================================= -->
+  <rect class="legend-box" x="30" y="655" width="1060" height="68" rx="3"/>
+  <text class="legend-title" x="46" y="676">Legenda (Notacao Conceitual - Peter Chen):</text>
+
+  <rect class="entity-box" x="46" y="688" width="44" height="22"/>
+  <text class="legend-text" x="100" y="703">Entidade</text>
+
+  <polygon class="rel-diamond" points="205,686 228,699 205,712 182,699"/>
+  <text class="legend-text" x="238" y="703">Relacionamento</text>
+
+  <ellipse class="attr-oval" cx="378" cy="699" rx="26" ry="11"/>
+  <text class="legend-text" x="412" y="703">Atributo</text>
+
+  <ellipse class="attr-oval" cx="508" cy="699" rx="28" ry="11"/>
+  <text class="attr-pk" x="508" y="699" style="font-size:9px;">id</text>
+  <text class="legend-text" x="544" y="703">Atributo identificador (chave)</text>
+
+  <text class="card" x="720" y="703">(min, max)</text>
+  <text class="legend-text" x="792" y="703">Participacao minima e maxima da entidade adjacente</text>
+</svg>

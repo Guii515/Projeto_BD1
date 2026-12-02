@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720">
+  <defs>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-family: Arial, Helvetica, sans-serif; font-size: 18px; font-weight: bold; fill: #000000; }
+      .subtitle { font-family: Arial, Helvetica, sans-serif; font-size: 12px; fill: #333333; }
+      .tbl-box { fill: #ffffff; stroke: #000000; stroke-width: 1.6; }
+      .tbl-hdr { fill: #222222; stroke: #000000; stroke-width: 1.6; }
+      .tbl-name { font-family: Arial, Helvetica, sans-serif; font-size: 13px; font-weight: bold; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+      .col-pk { font-family: Consolas, "Courier New", monospace; font-size: 11px; font-weight: bold; fill: #000000; }
+      .col-fk { font-family: Consolas, "Courier New", monospace; font-size: 11px; font-style: italic; fill: #111111; }
+      .col-reg { font-family: Consolas, "Courier New", monospace; font-size: 11px; fill: #222222; }
+      .col-type { font-family: Consolas, "Courier New", monospace; font-size: 10.5px; fill: #444444; text-anchor: end; }
+      .rel-line { stroke: #000000; stroke-width: 1.5; fill: none; }
+      .rel-label { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #222222; text-anchor: middle; }
+      .rel-label-left { font-family: Arial, Helvetica, sans-serif; font-size: 9.5px; fill: #222222; text-anchor: start; }
+      .legend-box { fill: #fafafa; stroke: #444444; stroke-width: 1; }
+      .legend-title { font-family: Arial, Helvetica, sans-serif; font-size: 12px; font-weight: bold; fill: #000000; }
+      .legend-text { font-family: Arial, Helvetica, sans-serif; font-size: 11px; fill: #222222; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1120" height="720"/>
+
+  <!-- Titulo -->
+  <text class="title" x="30" y="34">Modelo Fisico (PostgreSQL)</text>
+  <text class="subtitle" x="30" y="54">Esquema relacional final (refletindo 01_estrutura.sql e 02_alteracoes.sql) — Notacao Pe de Galinha</text>
+  <line x1="30" y1="64" x2="1090" y2="64" stroke="#000000" stroke-width="1"/>
+
+  <!-- =========================================================
+       LINHAS DE RELACIONAMENTO (FK)
+       ========================================================= -->
+  <!-- categoria (1) -> equipamento (0..N) -->
+  <line class="rel-line" x1="290" y1="150" x2="410" y2="150"/>
+  <!-- 1 marker on categoria side -->
+  <line class="rel-line" x1="302" y1="142" x2="302" y2="158"/>
+  <line class="rel-line" x1="308" y1="142" x2="308" y2="158"/>
+  <!-- 0..N crow's foot on equipamento side -->
+  <circle cx="390" cy="150" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+  <line class="rel-line" x1="395" y1="150" x2="410" y2="142"/>
+  <line class="rel-line" x1="395" y1="150" x2="410" y2="150"/>
+  <line class="rel-line" x1="395" y1="150" x2="410" y2="158"/>
+  <text class="rel-label" x="350" y="136">ON DELETE RESTRICT</text>
+  <text class="rel-label" x="350" y="168">ON UPDATE CASCADE</text>
+
+  <!-- cliente (1) -> locacao (0..N) -->
+  <line class="rel-line" x1="310" y1="455" x2="430" y2="455"/>
+  <!-- 1 marker on cliente side -->
+  <line class="rel-line" x1="322" y1="447" x2="322" y2="463"/>
+  <line class="rel-line" x1="328" y1="447" x2="328" y2="463"/>
+  <!-- 0..N crow's foot on locacao side -->
+  <circle cx="410" cy="455" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+  <line class="rel-line" x1="415" y1="455" x2="430" y2="447"/>
+  <line class="rel-line" x1="415" y1="455" x2="430" y2="455"/>
+  <line class="rel-line" x1="415" y1="455" x2="430" y2="463"/>
+  <text class="rel-label" x="370" y="440">ON DELETE RESTRICT</text>
+  <text class="rel-label" x="370" y="473">ON UPDATE CASCADE</text>
+
+  <!-- equipamento (1) -> item_locacao (0..N) -->
+  <polyline class="rel-line" points="700,190 740,190 740,320 775,320"/>
+  <!-- 1 marker on equipamento side -->
+  <line class="rel-line" x1="712" y1="182" x2="712" y2="198"/>
+  <line class="rel-line" x1="718" y1="182" x2="718" y2="198"/>
+  <!-- 0..N crow's foot on item_locacao side -->
+  <circle cx="756" cy="320" r="4.5" fill="#ffffff" stroke="#000000" stroke-width="1.4"/>
+  <line class="rel-line" x1="761" y1="320" x2="775" y2="312"/>
+  <line class="rel-line" x1="761" y1="320" x2="775" y2="320"/>
+  <line class="rel-line" x1="761" y1="320" x2="775" y2="328"/>
+  <text class="rel-label-left" x="748" y="218">ON DELETE RESTRICT</text>
+  <text class="rel-label-left" x="748" y="232">ON UPDATE CASCADE</text>
+
+  <!-- locacao (1) -> item_locacao (1..N) -->
+  <polyline class="rel-line" points="710,455 740,455 740,365 775,365"/>
+  <!-- 1 marker on locacao side -->
+  <line class="rel-line" x1="720" y1="447" x2="720" y2="463"/>
+  <line class="rel-line" x1="726" y1="447" x2="726" y2="463"/>
+  <!-- 1..N crow's foot on item_locacao side -->
+  <line class="rel-line" x1="757" y1="357" x2="757" y2="373"/>
+  <line class="rel-line" x1="761" y1="365" x2="775" y2="357"/>
+  <line class="rel-line" x1="761" y1="365" x2="775" y2="365"/>
+  <line class="rel-line" x1="761" y1="365" x2="775" y2="373"/>
+  <text class="rel-label-left" x="748" y="478">ON DELETE CASCADE</text>
+  <text class="rel-label-left" x="748" y="492">ON UPDATE CASCADE</text>
+
+  <!-- =========================================================
+       TABELA: categoria
+       ========================================================= -->
+  <rect class="tbl-box" x="30" y="100" width="260" height="106"/>
+  <rect class="tbl-hdr" x="30" y="100" width="260" height="28"/>
+  <text class="tbl-name" x="160" y="114">categoria</text>
+
+  <text class="col-pk" x="40" y="147">PK id_categoria</text>
+  <text class="col-type" x="280" y="147">SERIAL NN</text>
+
+  <text class="col-reg" x="40" y="168">UQ nome</text>
+  <text class="col-type" x="280" y="168">VARCHAR(60) NN</text>
+
+  <text class="col-reg" x="40" y="189">   descricao</text>
+  <text class="col-type" x="280" y="189">VARCHAR(200)</text>
+
+  <!-- =========================================================
+       TABELA: equipamento
+       ========================================================= -->
+  <rect class="tbl-box" x="410" y="90" width="290" height="228"/>
+  <rect class="tbl-hdr" x="410" y="90" width="290" height="28"/>
+  <text class="tbl-name" x="555" y="104">equipamento</text>
+
+  <text class="col-pk" x="420" y="137">PK id_equipamento</text>
+  <text class="col-type" x="690" y="137">SERIAL NN</text>
+
+  <text class="col-reg" x="420" y="157">UQ codigo_patrimonio</text>
+  <text class="col-type" x="690" y="157">VARCHAR(20) NN</text>
+
+  <text class="col-reg" x="420" y="177">   nome</text>
+  <text class="col-type" x="690" y="177">VARCHAR(100) NN</text>
+
+  <text class="col-reg" x="420" y="197">   marca</text>
+  <text class="col-type" x="690" y="197">VARCHAR(60) NN</text>
+
+  <text class="col-reg" x="420" y="217">   valor_diaria</text>
+  <text class="col-type" x="690" y="217">NUMERIC(10,2) NN</text>
+
+  <text class="col-reg" x="420" y="237">   valor_caucao</text>
+  <text class="col-type" x="690" y="237">NUMERIC(10,2) NN</text>
+
+  <text class="col-reg" x="420" y="257">   status</text>
+  <text class="col-type" x="690" y="257">VARCHAR(20) NN</text>
+
+  <text class="col-reg" x="420" y="277">   data_aquisicao</text>
+  <text class="col-type" x="690" y="277">DATE NN</text>
+
+  <text class="col-fk" x="420" y="299">FK id_categoria</text>
+  <text class="col-type" x="690" y="299">INTEGER NN</text>
+
+  <!-- =========================================================
+       TABELA: cliente
+       ========================================================= -->
+  <rect class="tbl-box" x="30" y="365" width="280" height="206"/>
+  <rect class="tbl-hdr" x="30" y="365" width="280" height="28"/>
+  <text class="tbl-name" x="170" y="379">cliente</text>
+
+  <text class="col-pk" x="40" y="412">PK id_cliente</text>
+  <text class="col-type" x="300" y="412">SERIAL NN</text>
+
+  <text class="col-reg" x="40" y="432">   nome</text>
+  <text class="col-type" x="300" y="432">VARCHAR(120) NN</text>
+
+  <text class="col-reg" x="40" y="452">   tipo_pessoa</text>
+  <text class="col-type" x="300" y="452">CHAR(2) NN</text>
+
+  <text class="col-reg" x="40" y="472">UQ documento</text>
+  <text class="col-type" x="300" y="472">VARCHAR(18) NN</text>
+
+  <text class="col-reg" x="40" y="492">   telefone</text>
+  <text class="col-type" x="300" y="492">VARCHAR(20) NN</text>
+
+  <text class="col-reg" x="40" y="512">UQ email</text>
+  <text class="col-type" x="300" y="512">VARCHAR(120)</text>
+
+  <text class="col-reg" x="40" y="532">   cidade</text>
+  <text class="col-type" x="300" y="532">VARCHAR(80) NN</text>
+
+  <text class="col-reg" x="40" y="552">   data_cadastro</text>
+  <text class="col-type" x="300" y="552">DATE NN</text>
+
+  <!-- =========================================================
+       TABELA: locacao
+       ========================================================= -->
+  <rect class="tbl-box" x="430" y="385" width="280" height="168"/>
+  <rect class="tbl-hdr" x="430" y="385" width="280" height="28"/>
+  <text class="tbl-name" x="570" y="399">locacao</text>
+
+  <text class="col-pk" x="440" y="432">PK id_locacao</text>
+  <text class="col-type" x="700" y="432">SERIAL NN</text>
+
+  <text class="col-fk" x="440" y="452">FK id_cliente</text>
+  <text class="col-type" x="700" y="452">INTEGER NN</text>
+
+  <text class="col-reg" x="440" y="472">   data_retirada</text>
+  <text class="col-type" x="700" y="472">DATE NN</text>
+
+  <text class="col-reg" x="440" y="492">   status</text>
+  <text class="col-type" x="700" y="492">VARCHAR(20) NN</text>
+
+  <text class="col-reg" x="440" y="512">   forma_pagamento</text>
+  <text class="col-type" x="700" y="512">VARCHAR(20) NN</text>
+
+  <text class="col-reg" x="440" y="532">   observacao</text>
+  <text class="col-type" x="700" y="532">VARCHAR(250)</text>
+
+  <!-- =========================================================
+       TABELA ASSOCIATIVA: item_locacao
+       ========================================================= -->
+  <rect class="tbl-box" x="775" y="265" width="315" height="172"/>
+  <rect class="tbl-hdr" x="775" y="265" width="315" height="28"/>
+  <text class="tbl-name" x="932" y="279">item_locacao</text>
+
+  <text class="col-pk" x="785" y="312">PK,FK id_locacao</text>
+  <text class="col-type" x="1080" y="312">INTEGER NN</text>
+
+  <text class="col-pk" x="785" y="332">PK,FK id_equipamento</text>
+  <text class="col-type" x="1080" y="332">INTEGER NN</text>
+
+  <text class="col-reg" x="785" y="354">      valor_diaria_cobrado</text>
+  <text class="col-type" x="1080" y="354">NUMERIC(10,2) NN</text>
+
+  <text class="col-reg" x="785" y="374">      data_devolucao_prevista</text>
+  <text class="col-type" x="1080" y="374">DATE NN</text>
+
+  <text class="col-reg" x="785" y="394">      data_devolucao_efetiva</text>
+  <text class="col-type" x="1080" y="394">DATE</text>
+
+  <text class="col-reg" x="785" y="414">      estado_devolucao</text>
+  <text class="col-type" x="1080" y="414">VARCHAR(20)</text>
+
+  <!-- =========================================================
+       LEGENDA
+       ========================================================= -->
+  <rect class="legend-box" x="30" y="618" width="1060" height="76" rx="3"/>
+  <text class="legend-title" x="46" y="639">Legenda e Restricoes Principais:</text>
+  <text class="legend-text" x="46" y="659">PK = Chave Primaria | FK = Chave Estrangeira | UQ = Restricao UNIQUE | NN = NOT NULL (obrigatorio)</text>
+  <text class="legend-text" x="46" y="679">CHECKs: equipamento.valor_diaria &gt; 0; equipamento.valor_caucao &gt;= 0; item_locacao.valor_diaria_cobrado &gt; 0; dominios de status, tipo_pessoa, forma_pagamento e estado_devolucao.</text>
+</svg>
