@@ -310,7 +310,7 @@ id_cliente | nome | documento
 -- Conferencia DEPOIS (DELETE 3)
 SELECT id_cliente, nome, documento
 
-       */
+       /*
        id_locacao | status_locacao | id_equipamento | data_devolucao_efetiva | estado_devolucao | status_equipamento
 ------------+----------------+----------------+------------------------+------------------+--------------------
           7 | FINALIZADA     |              1 | 2026-11-18             | BOM              | DISPONIVEL
