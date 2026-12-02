@@ -1,10 +1,8 @@
--- ============================================================================
--- Projeto Final - Banco de Dados I
--- Arquivo: 04_consultas.sql
+
 -- Descricao: 12 consultas DQL executadas sobre o estado de referencia
 --            (logo apos a execucao de 01_estrutura.sql, 02_alteracoes.sql
 --            e 03_dados.sql).
--- ============================================================================
+
 
 -- Q01 (Atende P01) - Filtros com comparacao, AND e BETWEEN
 -- Pergunta: Quais equipamentos estao disponiveis para locacao com valor de diaria entre R$ 60,00 e R$ 150,00?
