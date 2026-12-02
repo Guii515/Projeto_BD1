@@ -1,8 +1,6 @@
--- ============================================================================
--- Projeto Final - Banco de Dados I
--- Arquivo: 02_alteracoes.sql
+
 -- Descricao: Alteracoes estruturais executadas uma unica vez apos 01_estrutura.sql.
--- ============================================================================
+
 
 -- 1) Adicionar coluna valor_caucao na tabela equipamento com valor padrao e validacao
 ALTER TABLE equipamento
