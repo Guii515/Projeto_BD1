@@ -82,3 +82,17 @@ CREATE TABLE item_locacao (
     CONSTRAINT chk_item_estado_devolucao
         CHECK (estado_devolucao IS NULL OR estado_devolucao IN ('BOM', 'AVARIADO', 'SUJO'))
 );
+
+
+/*
+\dt
+               List of tables
+ Esquema |     Nome     |  Tipo  |   Dono
+---------+--------------+--------+----------
+ public  | categoria    | tabela | postgres
+ public  | cliente      | tabela | postgres
+ public  | equipamento  | tabela | postgres
+ public  | item_locacao | tabela | postgres
+ public  | locacao      | tabela | postgres
+(5 linhas)
+*/
