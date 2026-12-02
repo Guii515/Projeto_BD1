@@ -1,14 +1,6 @@
--- ============================================================================
--- Projeto Final - Banco de Dados I
--- Arquivo: 05_manipulacao.sql
+
 -- Descricao: Operacoes de atualizacao (UPDATE) e exclusao (DELETE),
 --            sempre acompanhadas de consultas de conferencia antes e depois.
--- ============================================================================
-
--- ============================================================================
--- OPERACOES DE UPDATE
--- ============================================================================
-
 -- UPDATE 1: Alteracao individual
 -- Objetivo: Registrar a devolucao efetiva do equipamento 1 (Betoneira 400L)
 --           na locacao 7 e atualizar o status da locacao e do equipamento.
