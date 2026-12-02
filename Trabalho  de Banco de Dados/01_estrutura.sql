@@ -1,10 +1,7 @@
--- ============================================================================
--- Projeto Final - Banco de Dados I
--- Tema: Locadora de Equipamentos para Construcao Civil e Manutencao
--- Arquivo: 01_estrutura.sql
+
 -- Descricao: Criacao das tabelas, chaves primarias, chaves estrangeiras e
 --            restricoes iniciais do banco de dados.
--- ============================================================================
+
 
 CREATE TABLE categoria (
     id_categoria SERIAL PRIMARY KEY,
