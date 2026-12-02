@@ -1,10 +1,8 @@
--- ============================================================================
--- Projeto Final - Banco de Dados I
--- Arquivo: 06_testes_integridade.sql
+
 -- Descricao: Testes intencionalmente invalidos para validar as restricoes
 --            do banco de dados. Executar cada comando INDIVIDUALMENTE.
 --            Nao executar este arquivo em lote na sequencia normal.
--- ============================================================================
+
 
 -- TESTE 1: Violacao de UNIQUE (duplicidade de codigo_patrimonio)
 -- Regra testada: RN01 / UNIQUE em equipamento(codigo_patrimonio)
