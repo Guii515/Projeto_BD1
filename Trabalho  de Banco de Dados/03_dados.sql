@@ -1,8 +1,6 @@
--- ============================================================================
--- Projeto Final - Banco de Dados I
--- Arquivo: 03_dados.sql
+
 -- Descricao: Carga inicial de dados ficticios (estado de referencia para DQL).
--- ============================================================================
+
 
 -- Categorias (6 registros)
 INSERT INTO categoria (nome, descricao) VALUES
